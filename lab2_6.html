@@ -1,0 +1,69 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+	<title>Використання оператора IF</title>
+</head>
+<body>
+    <script>
+ "use strict";
+
+			const OPERATIONS = ["додавання", "віднімання", "множення"];
+
+			let num1 = Math.floor(Math.random() * 9) + 2; 
+			let num2 = Math.floor(Math.random() * 9) + 2;
+
+			let opIndex = Math.floor(Math.random() * OPERATIONS.length);
+			let targetOperation = OPERATIONS[opIndex];
+			let result;
+
+			switch (targetOperation) {
+				case "додавання":
+					result = num1 + num2;
+					break;
+				case "віднімання":
+					result = num1 - num2;
+					break;
+				case "множення":
+					result = num1 * num2;
+					break;
+			}
+
+			let gameActive = true;
+			let userGuess;
+			let count = 0;
+
+			document.write(`<p>Дано: ${num1} [? ] ${num2} = ${result}</p>`);
+
+			let answer = confirm("Спробуємо вгадати, яка математична операція (+, -, *) була застосована?");
+
+			if (answer) {
+				document.write("<p>Гра розпочата. Операції: додавання, віднімання, множення.</p>");
+
+				while (gameActive) {
+					userGuess = prompt(`Яка операція між ${num1} та ${num2} дає ${result}? (Введіть: додавання, віднімання, або множення)`);
+
+					if (userGuess === null || userGuess.trim() === "") {
+						alert("Гру скасовано.");
+						gameActive = false;
+						break;
+					}
+
+					count++;
+					userGuess = userGuess.trim().toLowerCase();
+
+					if (userGuess === targetOperation) {
+						alert(`Молодець! Це ${targetOperation}.\nКількість спроб: ${count}`);
+						document.write(`<p>Ви вгадали. Це ${targetOperation}. Кількість спроб: ${count}</p>`);
+						gameActive = false;
+					} else {
+						alert("Неправильно. Спробуйте ще раз.");
+					}
+				}
+			} else {
+				alert("Шкода. Може, іншим разом?");
+				document.write("<p>Гру скасовано.</p>");
+			}
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+﻿<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Знаходження найменшого числа (Власний приклад)</title>
+</head>
+<body>
+    <script>
+			"use strict";
+
+			document.write("<p style='text-align:center'>Знаходження найменшого числа</p>");
+			let num1 = 55;
+			let num2 = 12;
+			let num3 = 78;
+
+			document.write(`<p>Задані числа: num1 = ${num1}, num2 = ${num2}, num3 = ${num3}</p>`);
+
+			document.write("<p>За допомогою IF-ELSE IF-ELSE</p>");
+			if (num1 < num2 && num1 < num3) {
+				document.write(`Найменше серед трьох чисел - num1 = ${num1}`);
+			} else if (num2 < num3) {
+				document.write(`Найменше серед трьох чисел - num2 = ${num2}`);
+			} else {
+				document.write(`Найменше серед трьох чисел - num3 = ${num3}`);
+			}
+
+			let min;
+			min = num1 < num2 ? num1 : num2;
+			min = min < num3 ? min : num3;
+
+			document.write("<p>За допомогою тернарного оператора</p>");
+			document.write(`<p>Значення найменшого серед трьох чисел: ${min}</p>`);
+    </script>
+</body>
+</html>

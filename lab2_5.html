@@ -1,0 +1,38 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Використання оператора FOR IN</title>
+</head>
+<body>
+    <script>
+
+			"use strict";
+			document.write("<p style='text-align:center'>Перелік кольорів та їх кодів</p>");
+
+			let colorPalette = {
+				red: "#FF0000",
+				green: "#00FF00",
+				blue: "#0000FF",
+				yellow: "#FFFF00"
+			};
+
+			document.write("<table><thead><tr><th>Назва кольору</th><th>RGB Код</th></tr></thead><tbody>");
+
+			for (let colorName in colorPalette) {
+				let colorCode = colorPalette[colorName];
+
+				document.write(`
+					<tr>
+						<td>${colorName.toUpperCase()}</td>
+						<td style="color:${colorName}">
+							${colorCode}
+						</td>
+					</tr>
+				`);
+			}
+
+			document.write("</tbody></table>");
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Використання оператора SWITCH</title>
+</head>
+<body>
+    <script>
+        "use strict";
+        document.write("<p style='text-align:center'>Визначення режиму пристрою за кодом</p>");
+
+        // Користувач вводить код режиму
+        let modeCode = prompt("Введіть код режиму (S, R, E) або A для Адмін.");
+        let modeDescription;
+
+        // Приводимо до верхнього регістру для коректного порівняння
+        modeCode = modeCode ? modeCode.toUpperCase() : '';
+
+        switch (modeCode) {
+            case 'S':
+                modeDescription = "Сплячий режим";
+                break;
+            case 'R':
+                modeDescription = "Робочий режим";
+                break;
+            case 'A':
+                modeDescription = "Адміністративний доступ";
+                break;
+            case 'E':
+                modeDescription = "Аварійний/Екстрений режим";
+                break;
+            default:
+                modeDescription = "Невідомий код режиму";
+        }
+
+        document.write(`<p>Введений код: ${modeCode}</p>`);
+        document.write(`<p>Режим роботи: ${modeDescription}</p>`);
+    </script>
+</body>
+</html>

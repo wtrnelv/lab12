@@ -1,0 +1,51 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Використання операторів циклу </title>
+</head>
+<body>
+    <script>
+
+			"use strict";
+
+			let N = parseInt(prompt("Введіть ціле число N для підрахунку суми від 1 до N"));
+
+			if (isNaN(N) || N < 1) {
+				document.write("<p style='color:red'>Введено невірне число! Потрібне ціле число N >= 1.</p>");
+			} else {
+				document.write(`<p style='text-align:center'>Обчислення суми чисел від 1 до N = ${N}</p>`);
+
+				document.write("<p>Використання оператора циклу	<b>FOR</b></p>");
+				let sumFor = 0;
+				for (let i = 1; i <= N; i++) {
+					sumFor += i; 
+				}
+				document.write(`Сума FOR (1 + ... + ${N}): ${sumFor}`);
+
+				document.write("<p>Використання оператора циклу <b>WHILE</b></p>");
+				let sumWhile = 0;
+				let j = 1;
+				while (j <= N) {
+					sumWhile += j;
+					j++; 
+				}
+				document.write(`Сума WHILE (1 + ... + ${N}): ${sumWhile}`);
+
+				document.write("<p>Використання оператора циклу <b>DO WHILE</b></p>");
+				let sumDoWhile = 0;
+				let k = 1;
+
+				if (N >= 1) {
+					do {
+						sumDoWhile += k;
+						k++;
+					}
+					while (k <= N);
+				}
+
+				document.write(`Сума DO WHILE (1 + ... + ${N}): ${sumDoWhile}`);
+			}
+    </script>
+</body>
+</html>

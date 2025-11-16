@@ -1,0 +1,51 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Використання оператора IF </title>
+</head>
+<body>
+    <script>
+        "use strict";
+        document.write(
+            "<p style='text-align:center'>Використання оператора <strong>IF</strong></p>"
+        );
+
+        let score = 55;
+        document.write(`Початковий бал: ${score}<br>`);
+        if (score < 60)
+            document.write("Вам потрібна додаткова консультація.");
+
+        score = 75;
+        document.write(`<br>Новий бал: ${score}<br>`);
+        if (score < 60)
+            document.write("Вам потрібна додаткова консультація.");
+
+        document.write("<p style='text-align:center'>Використання оператора <strong>IF</strong> з блоком <strong>ELSE</strong></p>");
+
+        let isPassed = 72;
+        document.write(`Бал для IF-ELSE: **${isPassed}**<br>`);
+        if (isPassed >= 60) {
+            document.write("Тест здано.");
+        } else {
+            document.write("Тест не здано. Спробуйте пізніше.");
+        }
+
+        document.write("<p style='text-align:center'>Використання оператора <strong>IF</strong> з блоками <strong>ELSE IF</strong></p>");
+
+  
+        let finalScore = 91;
+        document.write(`Фінальний бал: ${finalScore}<br>`);
+
+        if (finalScore >= 90) {
+            document.write("Рівень: Відмінно");
+        } else if (finalScore >= 80) {
+            document.write("Рівень:Добре");
+        } else if (finalScore >= 70) {
+            document.write("Рівень:Задовільно");
+        } else {
+            document.write("Рівень:Погано");
+        }
+    </script>
+</body>
+</html>
